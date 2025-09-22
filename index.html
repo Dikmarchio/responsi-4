@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Romantic Cheerful Slower</title>
+<style>
+body {
+  margin:0;
+  height:100vh;
+  background: linear-gradient(-45deg, #ffe0f0, #ffd1dc, #e0c3fc, #c2e9fb);
+  background-size: 400% 400%;
+  animation: gradientBG 20s ease infinite;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  overflow:hidden;
+}
+@keyframes gradientBG {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.message{
+  position:absolute;
+  font-size:1.6rem;
+  font-weight:bold;
+  color:#ff3f80;
+  text-shadow:1px 1px 4px rgba(0,0,0,0.3);
+  white-space:nowrap;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh) scale(1); opacity:0}
+  20%{opacity:1}
+  50%{transform:translateY(50vh) scale(1.1)}
+  100%{transform:translateY(110vh) scale(1); opacity:0}
+}
+.sticker{
+  position:absolute;
+  width:40px;
+  height:40px;
+  animation:fall linear forwards;
+}
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  opacity:0.9;
+  transform: rotate(0deg);
+}
+.star{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+}
+#playButton{
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  background:#ff8ba7;
+  color:white;
+  padding:10px 16px;
+  border-radius:30px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 4px 8px rgba(0,0,0,0.3);
+  z-index:100;
+}
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2021/10/09/audio_c17f3e7d32.mp3?filename=happy-ukulele-112278.mp3" type="audio/mpeg">
+</audio>
+<div id="playButton" onclick="document.getElementById('bgMusic').play(); this.style.display='none';">
+🎵 Tap to play music
+</div>
+<script>
+const messages=[
+"Sayaaangg kamu pasti bisaa hari ini ❤️",
+"Seeemangaaat responsinyaa hari ini saayaaanggg 😊",
+"Sapp saapp saapp",
+"Goodluckk sayangggg",
+"Semangaatt harii ini yaa sayangkuu",
+"Kasi paham paham",
+"Ikteruss zap zap zap",
+"I lovee youu sayaanggg ❤️",
+"Bonamm bonaam Bonam",
+"bikin bangga rorojonggrang",
+"Sayaangg semangatt presentasinyaaa",
+"seamangaaattt responsiiiiuuuu",
+"bismillahhhh lancarrrr",
+"terbaaik untuk hari ini",
+"Taklukkan dr Annisaaa sayaangg",
+"Bisaa jawaab semuaa pertanyaannya sayanggg",
+"Aku selaluu disinii sayangg",
+"Aku doainnn dari sinii",
+"Semoga nanti siang momentt terbaik responsi",
+"Tiaatii yaa ke RSUA!",
+"You can do it sayang",
+"You've done well",
+"You will make it great",
+"Big result to come",
+"Love you 💕",
+"Bestt of luck today sayangg",
+"Janlupa doaa yah",
+"Kamu pasti bisaa",
+"1000X suksesss responsinya",
+"Suksess hari ini",
+"Jan lupa senyum abis responsii",
+"Letssss goo",
+"Finissh itt sayang"
+];
+
+const stickers=[
+"https://cdn-icons-png.flaticon.com/512/742/742751.png",
+"https://cdn-icons-png.flaticon.com/512/2583/2583365.png",
+"https://cdn-icons-png.flaticon.com/512/742/742774.png",
+"https://cdn-icons-png.flaticon.com/512/1029/1029183.png",
+"https://cdn-icons-png.flaticon.com/512/2584/2584602.png"
+];
+
+function createMessage(){
+  const m=document.createElement('div');
+  m.className='message';
+  m.innerText=messages[Math.floor(Math.random()*messages.length)];
+  m.style.left=Math.random()*85+'vw';
+  m.style.animation=`fall ${3+Math.random()*1.5}s linear forwards`; // lebih lambat
+  document.body.appendChild(m);
+  setTimeout(()=>m.remove(),5500);
+}
+
+function createSticker(){
+  const img=document.createElement('img');
+  img.className='sticker';
+  img.src=stickers[Math.floor(Math.random()*stickers.length)];
+  img.style.left=Math.random()*85+'vw';
+  img.style.animationDuration=(3+Math.random()*1.5)+'s'; // lebih lambat
+  document.body.appendChild(img);
+  setTimeout(()=>img.remove(),5500);
+}
+
+function createConfetti(){
+  const c=document.createElement('div');
+  c.className='confetti';
+  c.style.left=Math.random()*100+'vw';
+  c.style.top='-10px';
+  c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+  c.style.transition='top 2.5s linear, transform 2.5s linear';
+  document.body.appendChild(c);
+  setTimeout(()=>{
+    c.style.top=window.innerHeight+'px';
+    c.style.transform='rotate(720deg)';
+  },50);
+  setTimeout(()=>c.remove(),3000);
+}
+
+function createStar(){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top='-10px';
+  document.body.appendChild(s);
+  const duration=1800+Math.random()*1000;
+  s.style.transition=`top ${duration}ms linear, opacity ${duration}ms linear`;
+  setTimeout(()=>{
+    s.style.top=window.innerHeight+'px';
+    s.style.opacity=0;
+  },50);
+  setTimeout(()=>s.remove(),duration);
+}
+
+setInterval(createMessage,350);
+setInterval(()=>{if(Math.random()<0.9) createSticker();},300);
+setInterval(createConfetti,120);
+setInterval(createStar,150);
+</script>
+</body>
+</html>
